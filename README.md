@@ -2,9 +2,9 @@
 
 ## Overview
 
-Task Manager is a RESTful web service developed using Spring Boot and MongoDB. The application provides complete CRUD (Create, Read, Update, Delete) operations for managing tasks.
+Task Manager is a RESTful web service developed using Spring Boot and MongoDB Atlas. The application provides complete CRUD (Create, Read, Update, Delete) operations for managing tasks.
 
-This project was built as part of the Java Developer Internship Assignment.
+This project was built as part of the Java Developer Internship Assignment and demonstrates REST API development, MongoDB integration, and layered architecture implementation using Spring Boot.
 
 ---
 
@@ -22,17 +22,23 @@ This project was built as part of the Java Developer Internship Assignment.
 
 ## Project Structure
 
+```text
 src/main/java/com/mohit/taskmanager
-
+│
 ├── controller
-
+│   └── TaskController.java
+│
 ├── service
-
+│   └── TaskService.java
+│
 ├── repository
-
+│   └── TaskRepository.java
+│
 ├── model
-
-└── TaskmanagerApplication
+│   └── Task.java
+│
+└── TaskmanagerApplication.java
+```
 
 ---
 
@@ -40,9 +46,9 @@ src/main/java/com/mohit/taskmanager
 
 Configure your MongoDB Atlas connection string in:
 
-application.properties
-
+```properties
 spring.data.mongodb.uri=YOUR_MONGODB_CONNECTION_STRING
+```
 
 ---
 
@@ -50,62 +56,76 @@ spring.data.mongodb.uri=YOUR_MONGODB_CONNECTION_STRING
 
 ### Create Task
 
-POST /tasks
+**POST** `/tasks`
 
 Request Body:
 
+```json
 {
-"title": "HKCS Assignment",
-"description": "Create Spring Boot CRUD API",
-"status": "Pending"
+  "title": "HKCS Assignment",
+  "description": "Create Spring Boot CRUD API",
+  "status": "Pending"
 }
+```
 
 ---
 
 ### Get All Tasks
 
-GET /tasks
+**GET** `/tasks`
+
+Sample Response:
+
+```json
+[
+  {
+    "id": "6845ab123456",
+    "title": "HKCS Assignment",
+    "description": "Create Spring Boot CRUD API",
+    "status": "Pending"
+  }
+]
+```
 
 ---
 
 ### Get Task By ID
 
-GET /tasks/{id}
+**GET** `/tasks/{id}`
+
+Example:
+
+```http
+GET /tasks/6845ab123456
+```
 
 ---
 
 ### Update Task
 
-PUT /tasks/{id}
+**PUT** `/tasks/{id}`
 
 Request Body:
 
+```json
 {
-"title": "Updated Task",
-"description": "Updated Description",
-"status": "Completed"
+  "title": "Updated Task",
+  "description": "Updated Description",
+  "status": "Completed"
 }
+```
 
 ---
 
 ### Delete Task
 
-DELETE /tasks/{id}
+**DELETE** `/tasks/{id}`
 
----
+Example:
 
-## How To Run
-
-1. Clone the repository.
-2. Open the project in IntelliJ IDEA.
-3. Configure MongoDB Atlas connection string in application.properties.
-4. Install Maven dependencies.
-5. Run TaskmanagerApplication.java.
-6. Application will start on:
-
-http://localhost:8080
-
-7. Test APIs using Postman.
+```http
+DELETE /tasks/6845ab123456
+```
 
 ---
 
@@ -118,12 +138,56 @@ http://localhost:8080
 * Delete Tasks
 * MongoDB Atlas Integration
 * RESTful API Architecture
+* Layered Project Structure
+* Repository Pattern Implementation
+
+---
+
+## How To Run
+
+1. Clone the repository.
+
+```bash
+git clone <repository-url>
+```
+
+2. Open the project in IntelliJ IDEA.
+
+3. Configure MongoDB Atlas connection string in `application.properties`.
+
+4. Install Maven dependencies.
+
+```bash
+mvn clean install
+```
+
+5. Run the application.
+
+```bash
+mvn spring-boot:run
+```
+
+6. The application will start on:
+
+```text
+http://localhost:8080
+```
+
+7. Test all endpoints using Postman.
 
 ---
 
 ## Testing
 
 All API endpoints were tested successfully using Postman.
+
+Tested Operations:
+
+* Create Task
+* Get All Tasks
+* Get Task By ID
+* Update Task
+* Delete Task
 
 ---
 
