@@ -29,9 +29,6 @@
 - ✅ **Spring Boot Best Practices** - Modern Java development standards
 - ✅ **Production Ready** - Error handling, validation, and proper HTTP status codes
 
-> **Built during:** Java Developer Internship at **Mphasis** (Jan - April 2026)
-
----
 
 ## 🚀 Quick Start
 
