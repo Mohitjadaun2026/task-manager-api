@@ -448,6 +448,6 @@ For questions or issues, please open an [Issue](https://github.com/Mohitjadaun20
 
 <div align="center">
 
-**Made with ❤️ 
+Made with ❤️ 
 
 </div>
