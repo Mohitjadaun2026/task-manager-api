@@ -448,8 +448,6 @@ For questions or issues, please open an [Issue](https://github.com/Mohitjadaun20
 
 <div align="center">
 
-**Made with ❤️ during Mphasis Java Developer Internship**
-
-*Last Updated: January 2026*
+**Made with ❤️ 
 
 </div>
